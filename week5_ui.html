@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tambak Bayan GO-WEB</title>
+
+  <!-- Google Fonts: Geologica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@100..900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ─── Custom Font: Sex Pistols ──────────────────────────────────────────── */
+    /* 
+      Instruksi: Letakkan file font (SexPistols.ttf atau SexPistols.woff2) 
+      di folder yang sama dengan file HTML ini, lalu gunakan @font-face berikut:
+    */
+    @font-face {
+      font-family: 'SexPistols';
+      src: url('SexPistols.woff2') format('woff2'),
+           url('SexPistols.ttf')   format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ─── Global Reset & Base ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Geologica', sans-serif;
+      background: linear-gradient(to bottom, #facc15, #fb923c, #c2410c);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Sex Pistols Font Utility ──────────────────────────────────────────── */
+    .font-sexpistols {
+      font-family: 'SexPistols', 'Impact', 'Arial Black', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── Navbar ────────────────────────────────────────────────────────────── */
+    header {
+      background: rgba(255, 245, 200, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(153, 27, 27, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+    }
+
+    .nav-link {
+      color: #7f1d1d;
+      font-family: 'Geologica', sans-serif;
+      font-weight: 500;
+      font-size: 0.82rem;
+      transition: color 0.2s, text-shadow 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-link:hover {
+      color: #dc2626;
+      text-shadow: 0 0 8px rgba(220,38,38,0.3);
+    }
+
+    .nav-sep {
+      color: rgba(127, 29, 29, 0.35);
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────────────────── */
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .hero-img-wrap:hover img { transform: scale(1.02); }
+
+    .hero-arrow {
+      position: absolute;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.85);
+      border-radius: 50%;
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-arrow:hover {
+      background: #fff;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    /* ─── Scrapbook Section ─────────────────────────────────────────────────── */
+    .scrapbook-section {
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 1.5rem 5rem;
+      min-height: 640px;
+    }
+
+    /* Repeating watermark text */
+    .watermark-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      gap: 0.5rem;
+      padding: 1rem 0;
+    }
+    .watermark-row {
+      white-space: nowrap;
+      font-family: 'Geologica', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.5rem, 4vw, 2.8rem);
+      color: rgba(127, 29, 29, 0.10);
+      letter-spacing: 0.12em;
+      user-select: none;
+      line-height: 1.6;
+    }
+    .watermark-row:nth-child(even) { 
+      padding-left: 3rem; 
+      color: rgba(127, 29, 29, 0.07);
+    }
+
+    /* Main title */
+    .scrapbook-title {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      font-family: 'Geologica', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      color: #7f1d1d;
+      line-height: 1.25;
+      max-width: 680px;
+      margin: 0 auto;
+      text-shadow: 2px 2px 0 rgba(255,255,255,0.4);
+    }
+
+    /* Floating sticker images */
+    .sticker {
+      position: absolute;
+      overflow: hidden;
+      box-shadow: 4px 6px 20px rgba(0,0,0,0.28);
+      z-index: 5;
+    }
+    .sticker img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sticker-1 { width: 150px; height: 140px; top: 8%;  left: 3%;  transform: rotate(-8deg); }
+    .sticker-2 { width: 160px; height: 150px; top: 5%;  right: 4%; transform: rotate(9deg);  }
+    .sticker-3 { width: 140px; height: 130px; bottom: 10%; left: 5%;  transform: rotate(5deg);  }
+    .sticker-4 { width: 155px; height: 145px; bottom: 8%; right: 3%; transform: rotate(-12deg); }
+
+    @media (max-width: 640px) {
+      .sticker-1, .sticker-2, .sticker-3, .sticker-4 { display: none; }
+    }
+
+    /* ─── CTA Button ────────────────────────────────────────────────────────── */
+    .cta-btn {
+      display: inline-block;
+      background: #991b1b;
+      color: #fde047;
+      font-family: 'Geologica', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 0.85rem 2.5rem;
+      border-radius: 9999px;
+      box-shadow: 0 8px 30px rgba(153,27,27,0.45);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .cta-btn:hover {
+      background: #7f1d1d;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 40px rgba(153,27,27,0.5);
+    }
+
+    /* ─── Floating Chinese Greetings ────────────────────────────────────────── */
+    .greetings-section {
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 3rem 2rem;
+    }
+
+    .greeting-word {
+      position: absolute;
+      font-family: 'Geologica', sans-serif;
+      font-weight: 700;
+      color: rgba(253, 224, 71, 0.45);
+      text-shadow: 0 2px 10px rgba(250,204,21,0.2);
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.3s;
+      line-height: 1;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────────────────── */
+    footer {
+      background: #1e3a5f;
+      border-top: 3px solid rgba(250,204,21,0.3);
+    }
+
+    .footer-logo-line {
+      font-family: 'SexPistols', 'Impact', 'Arial Black', sans-serif;
+      color: #fde047;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .footer-icon {
+      width: 2rem;
+      height: 2rem;
+      color: #fde047;
+      transition: color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .footer-icon:hover { color: #facc15; transform: scale(1.15); }
+
+    blockquote.footer-quote {
+      font-family: 'Geologica', sans-serif;
+      color: #fde047;
+      font-size: 0.95rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.7;
+      border-left: 3px solid rgba(253,224,71,0.4);
+      padding-left: 1.25rem;
+    }
+    blockquote.footer-quote .author {
+      color: #ef4444;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* ─── Animations ────────────────────────────────────────────────────────── */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot,0deg)); }
+      50%       { transform: translateY(-12px) rotate(var(--rot,0deg)); }
+    }
+    .sticker { animation: floatY 6s ease-in-out infinite; }
+    .sticker-1 { --rot: -8deg;  animation-delay: 0s; }
+    .sticker-2 { --rot: 9deg;   animation-delay: 1.5s; }
+    .sticker-3 { --rot: 5deg;   animation-delay: 0.8s; }
+    .sticker-4 { --rot: -12deg; animation-delay: 2.2s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.7s ease forwards; }
+    .fade-in-delay-1 { animation: fadeInUp 0.7s ease 0.15s forwards; opacity: 0; }
+    .fade-in-delay-2 { animation: fadeInUp 0.7s ease 0.3s forwards;  opacity: 0; }
+    .fade-in-delay-3 { animation: fadeInUp 0.7s ease 0.5s forwards;  opacity: 0; }
+
+    /* Greeting pulse */
+    @keyframes greetFloat {
+      0%, 100% { opacity: 0.45; transform: translate(var(--gx,0), var(--gy,0)) scale(1); }
+      50%       { opacity: 0.6;  transform: translate(var(--gx,0), calc(var(--gy,0) - 8px)) scale(1.04); }
+    }
+    .greeting-word { animation: greetFloat 7s ease-in-out infinite; }
+  </style>
+
+  <script>
+    // Tailwind config for extended palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            geologica: ['Geologica', 'sans-serif'],
+            sexpistols: ['SexPistols', 'Impact', 'Arial Black', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     HEADER / NAVBAR
+═══════════════════════════════════════════════════════ -->
+<header>
+  <div class="max-w-7xl mx-auto px-5 py-3 flex justify-between items-center gap-6">
+
+    <!-- Logo -->
+    <a href="Sex_Pistols.ttf" class="font-sexpistols text-red-900 flex flex-col leading-tight select-none">
+      <span class="text-xl md:text-2xl">Tambak Bayan</span>
+      <span class="text-2xl md:text-3xl text-red-700">GO-WEB</span>
+    </a>
+
+    <!-- Nav links (hidden on mobile, visible md+) -->
+    <nav class="hidden md:flex items-center gap-1.5 flex-wrap justify-end">
+      <a href="#" class="nav-link">Beranda</a>
+      <span class="nav-sep">|</span>
+      <a href="#" class="nav-link">Tentang Kami</a>
+      <span class="nav-sep">|</span>
+      <a href="#" class="nav-link">Berita</a>
+      <span class="nav-sep">|</span>
+      <a href="#" class="nav-link">Kunjungi Kami</a>
+      <span class="nav-sep">|</span>
+      <a href="#" class="nav-link">Agenda</a>
+      <span class="nav-sep">|</span>
+      <a href="#" class="nav-link">Kuliner</a>
+      <span class="nav-sep">|</span>
+      <a href="#" class="nav-link">Merchandise</a>
+    </nav>
+
+    <!-- Mobile hamburger (decorative) -->
+    <button class="md:hidden flex flex-col gap-1 p-2" aria-label="Menu">
+      <span class="w-6 h-0.5 bg-red-900"></span>
+      <span class="w-5 h-0.5 bg-red-900"></span>
+      <span class="w-6 h-0.5 bg-red-900"></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════════════ -->
+<main>
+
+  <!-- ── HERO SECTION ────────────────────────────────── -->
+  <section class="px-5 md:px-12 lg:px-20 pt-10 pb-6 fade-in">
+    <div class="max-w-6xl mx-auto">
+      <div class="hero-img-wrap">
+        <img
+          src="hero.png"
+          alt="Mural Tambak Bayan"
+          loading="eager"
+        />
+        <!-- Gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/10 pointer-events-none"></div>
+        <!-- Arrow indicator -->
+        <div class="hero-arrow" role="button" aria-label="Selanjutnya">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </div>
+        <!-- Caption badge -->
+        <div class="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm text-yellow-300 text-xs font-geologica font-semibold px-3 py-1.5 rounded-full">
+          Mural Komunitas Tambak Bayan
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SCRAPBOOK / MIDDLE SECTION ──────────────────── -->
+  <section class="scrapbook-section fade-in-delay-1">
+
+    <!-- Watermark background text -->
+    <div class="watermark-text" aria-hidden="true">
+      <div class="watermark-row">SELAMAT DATANG DI TAMBAK BAYAN &nbsp; SELAMAT DATANG DI TAMBAK BAYAN</div>
+      <div class="watermark-row">SELAMAT DATANG DI TAMBAK BAYAN &nbsp; SELAMAT DATANG DI TAMBAK BAYAN</div>
+      <div class="watermark-row">SELAMAT DATANG DI TAMBAK BAYAN &nbsp; SELAMAT DATANG DI TAMBAK BAYAN</div>
+      <div class="watermark-row">SELAMAT DATANG DI TAMBAK BAYAN &nbsp; SELAMAT DATANG DI TAMBAK BAYAN</div>
+      <div class="watermark-row">SELAMAT DATANG DI TAMBAK BAYAN &nbsp; SELAMAT DATANG DI TAMBAK BAYAN</div>
+      <div class="watermark-row">SELAMAT DATANG DI TAMBAK BAYAN &nbsp; SELAMAT DATANG DI TAMBAK BAYAN</div>
+      <div class="watermark-row">SELAMAT DATANG DI TAMBAK BAYAN &nbsp; SELAMAT DATANG DI TAMBAK BAYAN</div>
+    </div>
+
+    <!-- Floating sticker images -->
+    <div class="sticker sticker-1">
+      <img src="sticker_1.png" alt="Foto Tambak Bayan 1" />
+    </div>
+    <div class="sticker sticker-2">
+      <img src="sticker_2.png" alt="Foto Tambak Bayan 2" />
+    </div>
+    <div class="sticker sticker-3">
+      <img src="sticker_3.png" alt="Foto Tambak Bayan 3" />
+    </div>
+    <div class="sticker sticker-4">
+      <img src="sticker_4.png" alt="Foto Tambak Bayan 4" />
+    </div>
+
+    <!-- Main title -->
+    <div class="relative z-10 flex flex-col items-center justify-center gap-6 min-h-[260px]">
+      <h1 class="scrapbook-title">
+        "Tanah Kami, Hak Kami, Suara Kami."
+      </h1>
+      <div class="w-24 h-1 bg-red-800 rounded-full opacity-50"></div>
+      <p class="text-red-900/70 font-geologica font-medium text-sm md:text-base text-center max-w-sm px-4">
+        Kawasan seni &amp; budaya yang terus bersuara untuk komunitasnya
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ── CTA SECTION ──────────────────────────────────── -->
+  <section class="py-8 flex flex-col items-center gap-6 fade-in-delay-2">
+    <a href="#" class="cta-btn">Yuk Kenali Tambak Bayan!</a>
+    <p class="text-red-900/60 font-geologica text-sm font-medium tracking-wide">
+      ✦ Jelajahi cerita, mural, dan kuliner lokal ✦
+    </p>
+  </section>
+
+  <!-- ── FLOATING CHINESE GREETINGS SECTION ──────────── -->
+  <section class="greetings-section fade-in-delay-3" aria-label="Sapaan Bahasa Mandarin">
+
+    <!-- Center label -->
+    <div class="relative z-10 text-center">
+      <p class="text-yellow-200/60 font-geologica text-sm font-semibold tracking-widest uppercase mb-1">Kamu selalu disambut di sini</p>
+      <h2 class="text-white/20 font-geologica font-black text-4xl md:text-5xl">歡迎來到</h2>
+    </div>
+
+    <!-- Scattered greetings -->
+    <span class="greeting-word text-5xl md:text-6xl" style="top:10%; left:5%; font-size:clamp(2rem,7vw,3.5rem); --gx:0px; --gy:0px; animation-delay:0s;">欢迎!</span>
+    <span class="greeting-word" style="top:12%; right:8%; font-size:clamp(1.4rem,4vw,2.5rem); --gx:0px; --gy:0px; animation-delay:1s;">晚安</span>
+    <span class="greeting-word" style="bottom:15%; left:10%; font-size:clamp(1.6rem,5vw,3rem); --gx:0px; --gy:0px; animation-delay:2s;">早上好</span>
+    <span class="greeting-word" style="bottom:20%; right:12%; font-size:clamp(1.2rem,3.5vw,2.2rem); --gx:0px; --gy:0px; animation-delay:0.5s;">谢谢</span>
+    <span class="greeting-word" style="top:45%; left:3%; font-size:clamp(1rem,3vw,1.8rem); --gx:0px; --gy:0px; animation-delay:1.5s;">下午好</span>
+    <span class="greeting-word" style="top:55%; right:5%; font-size:clamp(1.4rem,4vw,2.4rem); --gx:0px; --gy:0px; animation-delay:2.5s;">再见</span>
+
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════ -->
+<footer class="px-6 md:px-16 py-10">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+    <!-- Kolom Kiri: Logo + Sosmed -->
+    <div class="flex flex-col gap-5">
+      <div class="font-sexpistols text-yellow-300 leading-tight">
+        <div class="text-2xl md:text-3xl">Tambak Bayan</div>
+        <div class="text-3xl md:text-4xl">GO-WEB</div>
+      </div>
+      <p class="text-yellow-200/60 font-geologica text-sm max-w-xs leading-relaxed">
+        Ruang tumbuh bersama, di antara mural, aroma masakan, dan suara warga.
+      </p>
+      <!-- Social icons -->
+      <div class="flex items-center gap-4">
+        <!-- Instagram -->
+        <a href="#" aria-label="Instagram">
+          <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <!-- Email -->
+        <a href="#" aria-label="Email">
+          <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polyline points="2,4 12,13 22,4"/>
+          </svg>
+        </a>
+        <!-- Location Pin -->
+        <a href="#" aria-label="Lokasi">
+          <svg class="footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Blockquote -->
+    <div class="flex items-center">
+      <blockquote class="footer-quote">
+        <p class="mb-3">
+          "Semua proses akan menemukan keindahannya pada waktu yang tepat.
+          Selama mural tetap hidup di dinding dan warga terus membuka meja bagi para tamu,
+          Tambak Bayan akan terus bersuara"
+        </p>
+        <footer class="font-geologica not-italic">
+          <span class="author">— Suseno Karja</span>
+        </footer>
+      </blockquote>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-yellow-400/15 flex flex-col md:flex-row justify-between items-center gap-2">
+    <p class="text-yellow-200/40 font-geologica text-xs">© 2025 Tambak Bayan GO-WEB. Hak Cipta Dilindungi.</p>
+    <p class="text-yellow-200/30 font-geologica text-xs">Dibuat dengan ❤ untuk komunitas Tambak Bayan</p>
+  </div>
+</footer>
+
+</body>
+</html>
